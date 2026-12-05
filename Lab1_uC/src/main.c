@@ -84,7 +84,7 @@ void positionControl(void)
 {
 //#############################################################################################
 //ToDo: Einbau des Lagereglers/Positionsreglers und Begrenzung der Stellgröße
-   const float kp_position = 7;   // Position control: P gain ANPASSEN!!
+   const float kp_position = 5.3;   // Position control: P gain ANPASSEN!!
 
    e_position = set_position - (float) current_substep_int64;
    set_rpm = kp_position * e_position;
@@ -128,8 +128,8 @@ void rpmControl(void)
 {
 //ToDo: Reglerparameter des Drehzahlreglers sinnvoll vorgeben
 //ToDo: und PI-Drehzahlregler mit Anti-Winup implementieren
-    const float kp_rpm = 0.26f; // ToDo       // rpm control: P gain
-    const float Tn_rpm = 0.03977f; // ToDo       // rpm control: reset time [usec]
+    const float kp_rpm = 0.075f; // ToDo       // rpm control: P gain
+    const float Tn_rpm = 0.0511f; // ToDo       // rpm control: reset time [usec]
     const float Ts_s = (float) SAMPLINGTIME_US * 1e-6f;   // sampling time in s
     const float ki_rpm = kp_rpm * Ts_s / Tn_rpm;         // Tn_rpm in s
 
