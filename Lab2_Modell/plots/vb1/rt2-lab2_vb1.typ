@@ -4,7 +4,7 @@
 #set page(paper: "a4")
 
 #set document(
-  title: [RT2 Lab1],
+  title: [RT2 Lab2],
   author: "o-manoli",
   date: datetime.today()
 )
