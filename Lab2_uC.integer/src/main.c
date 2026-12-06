@@ -17,8 +17,8 @@ int32_t set_rpm;         // set rpm \in approx. -7800 ...+7800 U/min
 int32_t e_rpm;           // rpm control: control error
 int32_t rpm_control_u;   // rpm control: control output
 
-#define RPM_NN    0    // ToDo: Skalierungsfaktor fuer P-Anteil
-#define RPM_NI    0    // ToDo: Skalierungsfaktor fuer I-Anteil
+#define RPM_NN    12   // ToDo: Skalierungsfaktor fuer P-Anteil
+#define RPM_NI    17   // ToDo: Skalierungsfaktor fuer I-Anteil
 
 // rpm measurements
 int32_t measured_rpm_tacho_int = 0;           // rpm speed measured via Tacho ADC-reading in U/min
