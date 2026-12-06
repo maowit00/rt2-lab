@@ -3,6 +3,10 @@
 // Hochschule Esslingen
 
 #include "main.h"
+
+#include "nRegler.h"
+#include "posRegler.h"
+
 #if defined(__linux__) || defined(__FreeBSD__)   /* Linux & FreeBSD */
 #else  /* windows */
 #include "quadrature_encoder_substep.pio.h"
@@ -83,10 +87,13 @@ void positionControl(void)
 
 //ToDo: Einbau des Lagereglers/Positionsreglers und Begrenzung der Stellgröße
 //ToDo: Hier soll der generierte Code eingebaut werden
-   const float kp_position = 1;   // Position control: P gain ANPASSEN!!
 
-   e_position = 1;
-   set_rpm = 1;
+  posRegler_U.Soll = set_position;
+  posRegler_U.Ist = (float) current_substep_int64;
+
+  posRegler_step();
+
+  set_rpm = (float) posRegler_Y.StellB;
 
 //#############################################################################################             
 }
@@ -114,12 +121,13 @@ void positionControl(void)
 void rpmControl(void)
 {
 //ToDo: Den generierten PI-Drehzahlregler einbauen
-    const float kp_rpm = 1; // ToDo       // rpm control: P gain
-    const float Tn_rpm = 1; // ToDo       // rpm control: reset time [usec]
-    
-    e_rpm = 1;
-    rpm_control_u = 1;
-    
+  nRegler_U.Soll = set_rpm;
+  nRegler_U.Ist = rpm_substepencoder;
+
+  nRegler_step();
+
+  rpm_control_u = (float) nRegler_Y.StellB;
+
 //#############################################################################################
 }
 
@@ -240,6 +248,10 @@ int main(void)
   
   // initialize buttons for transitioning state machines
   pico_button_init();
+
+  // Laboraufgabe 5
+  posRegler_initialize();
+  nRegler_initialize();
 
   // initialize i2c and LCD 16x2 Display
   char lcd_line_0[17];

@@ -26,6 +26,10 @@ add_executable(motorboard
      src/main.c 
      src/hal.c
      src/utils.c
+    src/nRegler.c
+    src/nRegler_data.c
+    src/posRegler.c
+    src/posRegler_data.c
      pio/quadrature_encoder_substep.c
      )
 
