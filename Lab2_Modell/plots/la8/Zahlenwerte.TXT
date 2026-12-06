@@ -1,0 +1,54 @@
+
+Regler Werte:
+    K_Rn   = 0.075
+    T      = 0.001
+    T_Nn   = 0.0511
+
+    RPM_NN = 12
+    RPM_NI = 17
+    INT_BITS = 32
+
+
+==========================================
+Laboraufgabe 8 - I-Anteil Drehzahlregler
+==========================================
+
+--- 1. Gleitkomma-Wert kI ---
+kI = 0.0014677104
+
+--- 2. Integer-Wert und Fehler ---
+Scaling exponent:    n = 17
+Integer coefficient: 192
+Floating-point gain: 0.0014677104
+Integer gain:        0.0014648438
+Signed error:        -2.866622e-06
+Absolute error:      2.866622e-06
+Relative error:      -0.1953 %
+
+--- 3. Maximaler Regelfehler I-Anteil ---
+Integer coefficient: 192
+INT_MAX:             2147483647
+Maximum error:       11,184,810
+
+--- 4. Maximaler Regelfehler P-Anteil ---
+Integer coefficient: 307
+INT_MAX:             2147483647
+Maximum error:       6,995,060
+
+--- 5. Ergebnis P- und I-Anteil zusammen ---
+P path maximum:       6,995,060 rpm
+I path maximum:       11,184,810 rpm
+Combined maximum:     6,995,060 rpm
+
+==========================================
+ERGEBNISSE LABORAUFGABE 8
+==========================================
+kI (float):           0.001468
+kI (integer):         0.001465
+Integer coefficient: 192
+Absolute error:       2.867e-06
+Relative error:       0.1953 %
+Maximum I error:      11,184,810 rpm
+Maximum P error:      6,995,060 rpm
+Final maximum error:  6,995,060 rpm
+==========================================
