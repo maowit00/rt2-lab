@@ -7,9 +7,9 @@
  *
  * Code generated for Simulink model 'posRegler'.
  *
- * Model version                  : 13.6
+ * Model version                  : 16.1
  * Simulink Coder version         : 26.1 (R2026a) 20-Nov-2025
- * C/C++ source code generated on : Sun Jun 14 12:15:13 2026
+ * C/C++ source code generated on : Sun Dec  6 10:45:29 2026
  *
  * Target selection: ert.tlc
  * Embedded hardware selection: ARM Compatible->ARM Cortex-A (32-bit)
